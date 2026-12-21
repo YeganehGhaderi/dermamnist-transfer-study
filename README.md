@@ -8,6 +8,21 @@
 
 The training loop, early stopping, Focal Loss, Grad-CAM (with hooks) and temperature scaling are written by hand in PyTorch; the ResNet-18 architecture and its ImageNet weights come from torchvision.
 
+## Experimental Pipeline
+
+```mermaid
+flowchart TD
+    A["DermaMNIST"] --> B["Custom CNN"]
+    A --> C["ResNet-18 from scratch"]
+    A --> D["ImageNet-pretrained ResNet-18"]
+    B --> E["Model comparison"]
+    C --> E
+    D --> E
+    E --> F["Performance analysis"]
+    F --> G["Calibration"]
+    F --> H["Grad-CAM"]
+```
+
 ## Key findings (test set, 3 seeds)
 1. **Pretraining is the largest effect.** Test Macro-F1 is 0.692 ± 0.003 for the pretrained ResNet-18, 0.520 ± 0.045 for the same network from scratch and 0.436 ± 0.017 for the small CNN. The training settings were chosen with the pretrained model, so the gap is probably somewhat overstated for the other two.
 2. **Pretraining is also worth a lot of data** (validation set, 2 seeds): a pretrained ResNet-18 trained on 25% of the training images already scores above the scratch model trained on all of them. See [validation experiments](docs/validation_experiments.md).
